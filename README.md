@@ -4,8 +4,8 @@ A self-built Docker image and Compose deployment for the TP-Link Omada Network A
 (controller), built **only** from TP-Link's official `linux_x64` tarball. No third-party Omada
 image or layer is used.
 
-- Pinned version: **6.3.0.45** (`Omada_Network_Application_v6.3.0.45_linux_x64.tar.gz`)
-- Base: `ubuntu:24.04`, Java 17, MongoDB 8.0, `jsvc` (all required by the tarball's own
+- Pinned version: **6.4.0.53** (`Omada_Network_Application_v6.4.0.53_linux_x64.tar.gz`)
+- Base: `ubuntu:24.04`, Java 21, MongoDB 8.0, `jsvc` (all required by the tarball's own
   `install.sh` / `bin/control.sh`; see the comment block at the top of the `Dockerfile`)
 - Architecture: `linux/amd64` only
 
@@ -18,7 +18,7 @@ image or layer is used.
   bound directly on the host (8088, 8043, 8843, 8044, 19810/udp, 27001/udp, 29810/udp, 29811-29817).
   Host networking is only meaningful on Linux; on Docker Desktop (macOS/Windows) it is the VM's network,
   so the stack runs but LAN discovery and `localhost` access do not work there.
-- The official tarball placed at `vendor/Omada_Network_Application_v6.3.0.45_linux_x64.tar.gz`
+- The official tarball placed at `vendor/Omada_Network_Application_v6.4.0.53_linux_x64.tar.gz`
   (download it from TP-Link's site). The build verifies it against `vendor/SHA256SUMS`.
   TP-Link does not publish a checksum that we know of; the recorded SHA-256 is of the file that was
   downloaded when this project was set up. Compare it against a trusted second download if that matters to you.
@@ -40,7 +40,7 @@ unauthenticated reverse proxy. For remote access use a VPN into the LAN.
 ## Build
 
 ```bash
-docker build --platform linux/amd64 --build-arg INSTALL_VER=6.3.0.45 -t omada-controller:6.3.0.45 .
+docker build --platform linux/amd64 --build-arg INSTALL_VER=6.4.0.53 -t omada-controller:6.4.0.53 .
 # or: docker compose build
 ```
 

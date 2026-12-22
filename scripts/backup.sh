@@ -4,13 +4,13 @@
 # and restarts the controller if (and only if) this script stopped it.
 #
 # Usage: scripts/backup.sh [output-dir]      (default: ./backups)
-# Env:   CONTAINER (omada-controller)  DATA_VOLUME (omada-data)  IMAGE (omada-controller:6.3.0.45)
+# Env:   CONTAINER (omada-controller)  DATA_VOLUME (omada-data)  IMAGE (omada-controller:6.4.0.53)
 #        STOP_TIMEOUT (120)
 set -euo pipefail
 
 CONTAINER="${CONTAINER:-omada-controller}"
 DATA_VOLUME="${DATA_VOLUME:-omada-data}"
-IMAGE="${IMAGE:-omada-controller:6.3.0.45}"
+IMAGE="${IMAGE:-omada-controller:6.4.0.53}"
 STOP_TIMEOUT="${STOP_TIMEOUT:-120}"
 OUT_DIR="${1:-./backups}"
 

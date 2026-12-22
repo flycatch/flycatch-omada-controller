@@ -2,9 +2,9 @@
 #
 # Omada Network Application image, built only from TP-Link's official linux_x64 tarball.
 #
-# Dependency note (task 1.2/1.3) - every package below traces to the 6.3.0.45 package itself
+# Dependency note (task 1.2/1.3) - every package below traces to the 6.4.0.53 package itself
 # (install.sh / bin/control.sh / readme.txt inside the tarball):
-#   Java 17        install.sh java_version_check (l.208-219) rejects java < 17.0.0; readme.txt
+#   Java 21        install.sh java_version_check (l.264-275) rejects java < 21.0.0 (6.3 needed 17); readme.txt
 #                  "supports Java 17 and MongoDB 3.0-8.0 ... no built-in JRE and MongoDB".
 #   MongoDB        not bundled; install.sh l.305 symlinks the system `mongod` to bin/mongod;
 #                  control.sh VALID_VERSIONS (l.36) allows 3.0..8.0. Pinned here to 8.0 (needs AVX).
@@ -29,11 +29,11 @@ ENV DEBIAN_FRONTEND=noninteractive \
     OMADA_HOME=/opt/tplink/EAPController \
     OMADA_USER=omada
 
-RUN test -n "${INSTALL_VER}" || { echo "ERROR: build arg INSTALL_VER is required (e.g. --build-arg INSTALL_VER=6.3.0.45)" >&2; exit 1; } \
+RUN test -n "${INSTALL_VER}" || { echo "ERROR: build arg INSTALL_VER is required (e.g. --build-arg INSTALL_VER=6.4.0.53)" >&2; exit 1; } \
  && apt-get update \
  && apt-get install -y --no-install-recommends \
         ca-certificates curl gnupg gosu tini tzdata procps \
-        openjdk-17-jre-headless jsvc libcommons-daemon-java \
+        openjdk-21-jre-headless jsvc libcommons-daemon-java \
  && curl -fsSL "https://pgp.mongodb.com/server-${MONGO_VER}.asc" \
         | gpg --dearmor -o "/usr/share/keyrings/mongodb-server-${MONGO_VER}.gpg" \
  && echo "deb [arch=amd64 signed-by=/usr/share/keyrings/mongodb-server-${MONGO_VER}.gpg] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/${MONGO_VER} multiverse" \

@@ -3,12 +3,12 @@
 # REPLACES the contents of the data volume. The controller container MUST be stopped.
 #
 # Usage: scripts/restore.sh <backup.tar.gz>
-# Env:   CONTAINER (omada-controller)  DATA_VOLUME (omada-data)  IMAGE (omada-controller:6.3.0.45)
+# Env:   CONTAINER (omada-controller)  DATA_VOLUME (omada-data)  IMAGE (omada-controller:6.4.0.53)
 set -euo pipefail
 
 CONTAINER="${CONTAINER:-omada-controller}"
 DATA_VOLUME="${DATA_VOLUME:-omada-data}"
-IMAGE="${IMAGE:-omada-controller:6.3.0.45}"
+IMAGE="${IMAGE:-omada-controller:6.4.0.53}"
 
 [ $# -eq 1 ] || { echo "Usage: $0 <backup.tar.gz>" >&2; exit 2; }
 ARCHIVE="$1"

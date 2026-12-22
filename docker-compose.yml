@@ -1,15 +1,15 @@
-# Omada Network Application, built from TP-Link's official 6.3.0.45 linux_x64 tarball.
+# Omada Network Application, built from TP-Link's official 6.4.0.53 linux_x64 tarball.
 #
 # SECURITY: host networking binds the controller's ports (8088, 8043, 8843, 8044, 19810/udp,
 # 27001/udp, 29810/udp, 29811-29817) directly on the host. Restrict them to your LAN with a
 # host firewall; never expose them to the public Internet (see README).
 services:
   omada-controller:
-    image: omada-controller:6.3.0.45
+    image: omada-controller:6.4.0.53
     build:
       context: .
       args:
-        INSTALL_VER: "6.3.0.45"
+        INSTALL_VER: "6.4.0.53"
     platform: linux/amd64
     container_name: omada-controller
     # Required for L2 broadcast discovery/adoption of Omada devices on the LAN.
